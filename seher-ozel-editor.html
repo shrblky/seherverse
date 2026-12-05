@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Seher için Y2K estetiğinde, eczacılık odaklı kişisel blog sitesi." />
+  <title>Seherverse ✦ Pharmacist Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>:root{
+  --bg:#fff7fc;
+  --bg-2:#f7f0ff;
+  --bg-3:#eef4ff;
+  --paper:#ffffff;
+  --text:#513a61;
+  --muted:#7d6c8e;
+  --pink:#ff8fc4;
+  --pink-2:#ffc5e2;
+  --lilac:#d7c1ff;
+  --blue:#beddff;
+  --yellow:#fff0aa;
+  --mint:#dff8ee;
+  --line:#9f8cc4;
+  --shadow:0 14px 28px rgba(187, 141, 214, .22);
+  --shadow-soft:0 10px 18px rgba(195, 166, 221, .18);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Nunito",system-ui,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255,202,232,.6), transparent 35%),
+    radial-gradient(circle at top right, rgba(214,231,255,.7), transparent 28%),
+    linear-gradient(180deg,#fff9fd 0%,#fbf5ff 32%,#f6f7ff 100%);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+img{display:block;max-width:100%}
+.page-shell{width:min(1240px,calc(100% - 30px));margin:18px auto 30px;position:relative;z-index:1}
+.sparkles{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45}
+.sparkles::before,.sparkles::after{
+  content:"";position:absolute;inset:0;background-image:
+  radial-gradient(circle at 20% 20%, #fff 0 1px, transparent 1px),
+  radial-gradient(circle at 78% 22%, #ffd2ec 0 1.5px, transparent 1.5px),
+  radial-gradient(circle at 32% 78%, #c9d8ff 0 1.5px, transparent 1.5px),
+  radial-gradient(circle at 92% 62%, #fff2a8 0 1px, transparent 1px),
+  radial-gradient(circle at 14% 58%, #f7c1ff 0 1px, transparent 1px);
+  animation: drift 12s linear infinite;
+}
+.sparkles-b::after{animation-duration:20s;transform:scale(1.1)}
+@keyframes drift{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes popin{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.top-strip,.window-bar,.panel,.footer-bar,.dialog-card{
+  border:2px solid var(--line);
+  border-radius:var(--radius);
+  background:rgba(255,255,255,.78);
+  backdrop-filter: blur(9px);
+  box-shadow:var(--shadow);
+}
+.top-strip{
+  display:flex;gap:22px;justify-content:center;flex-wrap:wrap;
+  padding:10px 18px;font-size:12px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.08em;background:linear-gradient(90deg,#ffd2ea,#e5d4ff,#cfe5ff);
+}
+.main-nav{
+  margin-top:14px;padding:16px 18px;display:flex;align-items:center;gap:18px;
+  position:sticky;top:12px;z-index:8;
+}
+.logo-wrap{display:flex;align-items:center;gap:12px;min-width:0}
+.logo-badge{
+  width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
+  font-family:"Press Start 2P", monospace;font-size:22px;color:#fff;
+  background:linear-gradient(180deg,#ff79b6,#c888ff 55%,#7fb5ff);
+  border:2px solid #fff;box-shadow:inset 0 2px 8px rgba(255,255,255,.65),0 6px 12px rgba(133,95,197,.22);
+}
+.logo-wrap h1{margin:0;font-family:"Press Start 2P",monospace;font-size:18px;line-height:1.3;color:#ff68a9}
+.logo-wrap p{margin:4px 0 0;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.nav-links{display:flex;gap:12px;align-items:center;margin-left:auto}
+.nav-links a,.admin-entry,.filter-row button,.primary-btn,.secondary-btn,.mini-btn,.ghost-danger,.quick-list button{
+  border:2px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fff,#f3f1ff);
+  box-shadow:inset 0 2px 7px rgba(255,255,255,.85),0 5px 10px rgba(188,167,223,.2);
+  transition:.2s ease;cursor:pointer;color:var(--text)
+}
+.nav-links a{padding:10px 13px;font-weight:800;text-transform:lowercase}
+.nav-links a:hover,.admin-entry:hover,.filter-row button:hover,.primary-btn:hover,.secondary-btn:hover,.mini-btn:hover,.ghost-danger:hover,.quick-list button:hover{transform:translateY(-2px)}
+.nav-links a:hover{background:linear-gradient(180deg,#fff5fb,#efe9ff)}
+.admin-entry{padding:11px 15px;font-weight:900;background:linear-gradient(180deg,#ffd2ea,#f0dcff)}
+.menu-toggle{display:none;margin-left:auto;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px}
+
+.hero-grid{margin-top:20px;display:grid;grid-template-columns:220px 1fr 260px;gap:18px;align-items:start}
+.panel{overflow:hidden;animation:popin .55s ease both}
+.panel-head{
+  display:flex;justify-content:space-between;align-items:center;padding:10px 14px;
+  background:linear-gradient(90deg,#dfeafe,#f7d0e9,#e5dbff);border-bottom:2px solid var(--line);
+  font-weight:900;text-transform:lowercase;letter-spacing:.04em;font-size:13px
+}
+.panel-controls{display:flex;gap:6px}
+.panel-controls i{width:10px;height:10px;border-radius:50%;display:block;background:#fff;border:1px solid rgba(120,98,165,.55)}
+.panel-body{padding:16px}
+.quick-list{display:grid;gap:10px}
+.quick-list button{padding:12px 13px;text-align:left;font-weight:800;background:linear-gradient(180deg,#fffefc,#f7f1ff)}
+.note-box .status-body{display:grid;gap:12px}
+.status-row{display:grid;gap:4px;padding:12px;border-radius:14px;background:linear-gradient(180deg,#fff,#fbf7ff);border:1px solid #d8caef}
+.status-row span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.status-row strong{font-size:14px}
+.hero-panel .hero-body{display:grid;grid-template-columns:1.2fr .95fr;gap:22px;align-items:center}
+.micro-label{margin:0 0 12px;font-family:"Press Start 2P",monospace;font-size:11px;line-height:1.7;color:#ff6fb1;text-shadow:1px 1px 0 #fff}
+.hero-copy h2{margin:0;font-size:clamp(2.6rem,4vw,4.6rem);line-height:.95;color:#ff6fb1;font-weight:900;text-transform:lowercase;text-shadow:3px 3px 0 #ffffff, 6px 6px 0 rgba(199,173,255,.65)}
+.hero-desc{font-size:1rem;line-height:1.8;color:var(--muted);max-width:52ch;margin:18px 0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.primary-btn,.secondary-btn,.mini-btn,.ghost-danger{padding:12px 16px;font-weight:900}
+.primary-btn{background:linear-gradient(180deg,#ffb7d8,#ffdff0)}
+.secondary-btn{background:linear-gradient(180deg,#dae8ff,#f0e5ff)}
+.keyword-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.keyword-pills span{
+  padding:8px 12px;border-radius:999px;border:1px solid #d6c3ee;background:rgba(255,255,255,.88);
+  font-size:12px;font-weight:800;box-shadow:var(--shadow-soft)
+}
+.hero-card-stack{display:grid;gap:16px;align-items:start}
+.floating-card,.mini-widget{animation:bob 5s ease-in-out infinite}
+.mini-widget:nth-child(2){animation-delay:.4s}.mini-widget:nth-child(3){animation-delay:.8s}
+.portrait-card{position:relative;padding:14px;border-radius:26px;background:linear-gradient(180deg,#f0e8ff,#ffd8ec);border:2px solid var(--line);box-shadow:var(--shadow)}
+.portrait-frame{background:#fff;border:2px solid #fff;border-radius:24px;padding:8px;min-height:360px;display:grid;place-items:center;overflow:hidden}
+.portrait-frame img{width:100%;height:100%;min-height:340px;object-fit:cover;border-radius:18px;background:linear-gradient(180deg,#ffe4f1,#e9e2ff)}
+.portrait-sticker{position:absolute;border-radius:999px;padding:8px 10px;font-weight:900;border:2px solid #fff;box-shadow:var(--shadow-soft)}
+.portrait-sticker.star{top:-12px;right:20px;background:#cfdfff;color:#4c4d87}
+.portrait-sticker.heart{bottom:54px;left:-8px;background:#ffd4ea;color:#d24b87}
+.portrait-tag{position:absolute;bottom:10px;right:16px;background:var(--paper);padding:8px 12px;border-radius:999px;border:1px solid #d5c8ee;font-size:12px;font-weight:800}
+.mini-widget{padding:15px;border-radius:20px;border:2px solid var(--line);background:linear-gradient(180deg,#fff,#f7f2ff);box-shadow:var(--shadow-soft)}
+.widget-title{font-family:"Press Start 2P",monospace;font-size:10px;color:var(--muted);margin-bottom:9px}
+.music-widget strong,.memo-widget li{font-size:14px}
+.music-widget small{display:block;color:var(--muted);margin:6px 0 12px}
+.music-bars{display:flex;gap:7px;align-items:flex-end;height:36px}.music-bars span{flex:1;background:linear-gradient(180deg,#ff9dc9,#c5c9ff);border-radius:999px;animation:bars 1.2s ease-in-out infinite}.music-bars span:nth-child(2){animation-delay:.2s}.music-bars span:nth-child(3){animation-delay:.4s}.music-bars span:nth-child(4){animation-delay:.6s}@keyframes bars{0%,100%{height:12px}50%{height:100%}}
+.memo-widget ul{padding-left:18px;margin:10px 0 0}.memo-widget li+li{margin-top:6px}
+.feature-strip{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0}
+.feature-chip{padding:12px 16px;border-radius:999px;background:rgba(255,255,255,.75);border:1.5px solid #d6c5ef;box-shadow:var(--shadow-soft);font-weight:800}
+.content-grid,.lower-grid{display:grid;gap:18px;margin-top:22px}
+.section-header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px}
+.section-header h3{margin:4px 0 0;font-size:1.9rem;color:#5f4c94}
+.section-mini{font-family:"Press Start 2P",monospace;font-size:10px;color:#ff6ba8;text-transform:uppercase;letter-spacing:.08em}
+.section-tools{display:flex;align-items:center;gap:10px}
+.filter-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.filter-row button{padding:10px 12px;font-size:12px;font-weight:800}
+.filter-row button.active{background:linear-gradient(180deg,#ffbada,#e9dcff)}
+.big-panel .panel-body{padding:18px}
+.post-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.post-card{display:flex;flex-direction:column;border:2px solid #d7c9ee;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#fff,#fbf8ff);box-shadow:var(--shadow-soft)}
+.post-cover{aspect-ratio:1.12;display:grid;place-items:center;position:relative;padding:12px;background:linear-gradient(180deg,#f6f0ff,#ffe8f4)}
+.post-cover img{width:100%;height:100%;object-fit:cover;border-radius:14px;border:2px solid #fff;background:#fff}
+.series-badge,.category-badge{position:absolute;left:14px;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.96);font-size:11px;font-weight:900;border:1px solid #d9cbee}
+.series-badge{top:12px;color:#8556aa}
+.category-badge{bottom:12px;color:#e35a97}
+.post-content{padding:16px 16px 18px;display:grid;gap:10px;flex:1}
+.post-meta{font-size:12px;color:var(--muted);font-weight:700}
+.post-content h4{margin:0;font-size:1.25rem;line-height:1.3}
+.post-content p{margin:0;color:#705f82;line-height:1.65}
+.post-actions{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}
+.read-btn,.ghost-link{border:none;background:none;padding:0;color:#e15093;font-weight:900;cursor:pointer}
+.ghost-link{color:#7f6da3}
+.empty-note{padding:18px;text-align:center;color:var(--muted)}
+.case-rules{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.case-rules span{padding:8px 12px;border-radius:999px;background:linear-gradient(180deg,#fff,#f5f2ff);border:1px solid #d7caef;font-weight:800;font-size:12px}
+.lower-grid{grid-template-columns:1fr 1.4fr .95fr;align-items:start}
+.keyword-cloud{display:flex;flex-wrap:wrap;gap:10px}
+.keyword-cloud span{padding:10px 14px;border-radius:14px;font-weight:800;background:linear-gradient(180deg,#fff,#f6f1ff);border:1px solid #d6caed;box-shadow:var(--shadow-soft)}
+.about-body{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start}
+.about-photo-wrap{position:relative}
+.about-photo-wrap img{width:100%;aspect-ratio:1/1.1;border-radius:22px;object-fit:cover;background:linear-gradient(180deg,#ffe0ef,#e8e5ff);border:2px solid #fff;box-shadow:var(--shadow-soft)}
+.about-sticker{position:absolute;bottom:-10px;right:-8px;background:#fff1b8;border:1px solid #e0c278;padding:8px 12px;border-radius:999px;font-weight:900;transform:rotate(-6deg)}
+.about-copy h3{margin:0 0 6px;font-size:2rem}.about-role{font-weight:900;color:#ff69a6;margin:0 0 14px}.about-bio{white-space:pre-wrap;line-height:1.75;color:#6d5f7d;margin:0}
+.contact-body p{margin-top:0;color:#6f6382;line-height:1.65}
+.contact-list{display:grid;gap:12px}.contact-list div{padding:12px;border-radius:14px;background:linear-gradient(180deg,#fff,#f8f4ff);border:1px solid #dacdf0}
+.contact-list span{display:block;font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.08em;margin-bottom:4px}.contact-list strong{font-size:14px;word-break:break-word}
+.footer-bar{margin-top:24px;padding:18px 20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-weight:800;background:linear-gradient(90deg,#f8deee,#ece2ff,#dceeff)}
+
+.dialog-card{max-width:min(920px,calc(100% - 20px));width:100%;padding:0;border-radius:24px}
+dialog::backdrop{background:rgba(75,57,112,.32);backdrop-filter:blur(4px)}
+.dialog-head{display:flex;justify-content:space-between;align-items:start;gap:14px;padding:18px 22px;border-bottom:2px solid var(--line);background:linear-gradient(90deg,#dfeafe,#f8d3eb,#e8ddff)}
+.dialog-head small{display:block;font-family:"Press Start 2P",monospace;font-size:10px;color:#7a6ca0;margin-bottom:8px}
+.dialog-head h4{margin:0;font-size:1.6rem;color:#5f4c91}
+.close-dialog{border:2px solid var(--line);background:#fff;border-radius:14px;width:42px;height:42px;font-size:28px;line-height:1;cursor:pointer}
+.dialog-content{padding:22px}.dialog-content img{width:100%;max-height:420px;object-fit:cover;border-radius:18px;border:2px solid #fff;box-shadow:var(--shadow-soft);background:#fff;margin-bottom:18px}
+.dialog-content .dialog-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.dialog-content .dialog-meta span{padding:8px 11px;border-radius:999px;background:#fff;border:1px solid #d8ccef;font-weight:800;font-size:12px}
+.dialog-content .dialog-text{white-space:pre-wrap;color:#685a77;line-height:1.8}
+.dialog-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.dialog-gallery img{margin:0;max-height:240px}
+
+.admin-dialog{max-width:min(1180px,calc(100% - 20px))}
+.admin-layout{display:grid;grid-template-columns:220px 1fr;min-height:min(760px,86vh)}
+.admin-sidebar{padding:18px;border-right:2px solid #dccff2;background:linear-gradient(180deg,#f7eaff,#eff4ff);display:grid;align-content:start;gap:10px}
+.admin-tab,.ghost-danger{padding:12px 14px;font-weight:900;text-align:left;border-radius:14px;background:linear-gradient(180deg,#fff,#f4f0ff);border:2px solid var(--line)}
+.admin-tab.active{background:linear-gradient(180deg,#ffb8d8,#eadcff)}
+.ghost-danger{margin-top:6px;color:#c54781;background:linear-gradient(180deg,#ffe5f0,#fff)}
+.admin-content{padding:22px;overflow:auto}
+.admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stat-box{padding:16px;border-radius:18px;background:linear-gradient(180deg,#fff,#f7f3ff);border:2px solid #daccf0;box-shadow:var(--shadow-soft)}
+.stat-box span{display:block;font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.08em;margin-bottom:6px}.stat-box strong{font-size:1.9rem}
+.admin-section-header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:14px 0}
+.admin-section-header h5,.settings-box h5{margin:0;font-size:1.25rem}
+.admin-list{display:grid;gap:12px}
+.admin-item{display:grid;grid-template-columns:88px 1fr auto;gap:12px;align-items:center;padding:12px;border:2px solid #dbd0ef;border-radius:18px;background:linear-gradient(180deg,#fff,#faf7ff)}
+.admin-item img{width:88px;height:72px;object-fit:cover;border-radius:12px;border:2px solid #fff;background:#fff}
+.admin-item strong{display:block;font-size:1rem}.admin-item small{display:block;color:var(--muted);margin-top:4px}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-actions button{padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:900}
+.admin-actions button.delete{color:#cb437d}
+.editor-form{display:grid;gap:14px}
+.editor-form label{display:grid;gap:8px;font-weight:900;color:#65548a}
+.editor-form input:not([type="file"]),.editor-form textarea,.editor-form select{width:100%;padding:12px 14px;border-radius:14px;border:2px solid #d9ccef;background:#fff;color:var(--text)}
+.editor-form textarea{resize:vertical;min-height:120px}
+.form-grid.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.upload-section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.single-upload{grid-template-columns:1fr}
+.cover-preview-box,.profile-preview-box{width:180px;height:145px;border-radius:18px;border:2px dashed #c8b5eb;background:linear-gradient(180deg,#fff,#f6f0ff);display:grid;place-items:center;overflow:hidden;margin-top:10px}
+.profile-preview-box{width:180px;height:180px;border-radius:24px}
+.cover-preview-box img,.profile-preview-box img{width:100%;height:100%;object-fit:cover}
+.upload-btn{display:inline-flex;align-items:center;justify-content:center;align-self:start;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:linear-gradient(180deg,#fff,#f4f2ff);cursor:pointer;box-shadow:var(--shadow-soft)}
+.gallery-preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.gallery-thumb{position:relative;width:90px;height:90px;border-radius:16px;overflow:hidden;border:2px solid #d8cbef;background:#fff}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover}.gallery-thumb button{position:absolute;top:4px;right:4px;width:24px;height:24px;border:none;border-radius:50%;background:#fff;cursor:pointer;font-weight:900}
+.editor-actions{display:flex;gap:10px;flex-wrap:wrap}
+.settings-box{padding:18px;border:2px solid #dacdf0;border-radius:18px;background:linear-gradient(180deg,#fff,#faf7ff);line-height:1.8;color:#6d5d7e}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(12px);background:linear-gradient(90deg,#ffb6d7,#d7cfff,#cbe6ff);color:#503a5e;padding:12px 16px;border-radius:14px;border:2px solid var(--line);box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:30;font-weight:900}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}.reveal.lefty{transform:translateX(-24px)}.reveal.righty{transform:translateX(24px)}.reveal.visible{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-panel .hero-body{grid-template-columns:1fr}
+  .lower-grid{grid-template-columns:1fr}
+  .about-body{grid-template-columns:1fr}
+}
+@media (max-width:920px){
+  .post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-layout{grid-template-columns:1fr}
+  .admin-sidebar{grid-auto-flow:column;grid-auto-columns:max-content;overflow:auto;border-right:none;border-bottom:2px solid #dccff2}
+}
+@media (max-width:760px){
+  .main-nav{flex-wrap:wrap}
+  .menu-toggle{display:block}
+  .nav-links{display:none;flex-basis:100%;margin-left:0;flex-wrap:wrap}
+  .nav-links.open{display:flex}
+  .admin-entry{margin-left:auto}
+  .post-grid{grid-template-columns:1fr}
+  .form-grid.two-col,.upload-section{grid-template-columns:1fr}
+  .dialog-gallery{grid-template-columns:1fr}
+  .section-header{align-items:flex-start;flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto;animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+  <div class="sparkles sparkles-a"></div>
+  <div class="sparkles sparkles-b"></div>
+  <div class="page-shell">
+    <header class="top-strip">
+      <span>✦ Seherverse'e hoş geldin</span>
+      <span>✦ Pharmacy diary</span>
+      <span>✦ pastel Y2K aesthetics</span>
+      <span>✦ yalnızca yerel editör</span>
+    </header>
+
+    <nav class="main-nav window-bar">
+      <div class="logo-wrap">
+        <div class="logo-badge">S</div>
+        <div>
+          <h1>seherverse</h1>
+          <p>pharmacist diary • cute digital corner</p>
+        </div>
+      </div>
+
+      <button id="menuToggle" class="menu-toggle" aria-label="Menüyü aç">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">home</a>
+        <a href="#blog">blog</a>
+        <a href="#cases">vakalar</a>
+        <a href="#about">about</a>
+        <a href="#contact">contact</a>
+      </div>
+
+      <button class="admin-entry" id="openAdminBtn">✦ içerik editörü</button>
+    </nav>
+
+    <main>
+      <section class="hero-grid" id="home">
+        <aside class="panel quick-links reveal lefty">
+          <div class="panel-head">
+            <span>quick links</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body quick-list">
+            <button data-target="#blog">♡ latest posts</button>
+            <button data-target="#cases">✦ case series</button>
+            <button data-target="#about">☁ about seher</button>
+            <button data-target="#keywords">✿ pharmacy keywords</button>
+            <button data-target="#contact">✉ contact</button>
+          </div>
+        </aside>
+
+        <section class="panel hero-panel reveal" aria-labelledby="heroTitle">
+          <div class="panel-head hero-head">
+            <span>new message!</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body hero-body">
+            <div class="hero-copy">
+              <p class="micro-label">made 4 the pharmacy internet</p>
+              <h2 id="heroTitle">cute notes,<br/>drug facts,<br/>real pharmacy days.</h2>
+              <p class="hero-desc" id="heroIntro"></p>
+              <div class="hero-actions">
+                <button class="primary-btn" data-target="#blog">bloga git →</button>
+                <button class="secondary-btn" data-target="#cases">vaka serisi</button>
+              </div>
+              <div class="keyword-pills" id="heroPills"></div>
+            </div>
+            <div class="hero-card-stack">
+              <div class="portrait-card floating-card">
+                <div class="portrait-frame">
+                  <img id="profilePhotoHero" alt="Seher profil fotoğrafı" />
+                </div>
+                <div class="portrait-sticker star">★</div>
+                <div class="portrait-sticker heart">❤</div>
+                <div class="portrait-tag">rx girl diary</div>
+              </div>
+              <div class="mini-widget music-widget">
+                <div class="widget-title">now playing</div>
+                <strong>capsules & coffee</strong>
+                <small>pharmacy night shift mood</small>
+                <div class="music-bars"><span></span><span></span><span></span><span></span></div>
+              </div>
+              <div class="mini-widget memo-widget">
+                <div class="widget-title">don't forget</div>
+                <ul>
+                  <li>patient counseling</li>
+                  <li>interaction notes</li>
+                  <li>be kind ♡</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel note-box reveal righty">
+          <div class="panel-head">
+            <span>status</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body status-body">
+            <div class="status-row"><span>role</span><strong id="profileRoleSmall"></strong></div>
+            <div class="status-row"><span>series</span><strong>genel blog + vaka arşivi</strong></div>
+            <div class="status-row"><span>style</span><strong>pastel y2k / glossy</strong></div>
+            <div class="status-row"><span>storage</span><strong>local browser memory</strong></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="feature-strip reveal">
+        <div class="feature-chip">✦ hızlı gezinme</div>
+        <div class="feature-chip">♡ profil fotoğrafı yükleme</div>
+        <div class="feature-chip">☁ kapak görseli ekleme</div>
+        <div class="feature-chip">✿ yazı içi galeri</div>
+        <div class="feature-chip">✚ vaka serisi klasörü</div>
+      </section>
+
+      <section class="content-grid" id="blog">
+        <div class="section-header window-bar reveal lefty">
+          <div>
+            <span class="section-mini">blog corner</span>
+            <h3>Genel Blog Yazıları</h3>
+          </div>
+          <div class="section-tools">
+            <div class="filter-row" id="blogFilters"></div>
+          </div>
+        </div>
+
+        <div class="panel big-panel reveal">
+          <div class="panel-head">
+            <span>new arrivals • blog posts</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body">
+            <div id="blogPostGrid" class="post-grid"></div>
+            <p id="blogEmpty" class="empty-note" hidden>Bu bölümde henüz yayınlanmış yazı yok.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-grid" id="cases">
+        <div class="section-header window-bar reveal righty">
+          <div>
+            <span class="section-mini">case files</span>
+            <h3>Eczanede Öğrendiğim Vakalar</h3>
+          </div>
+          <div class="section-tools case-subtitle">
+            <span>ayrı seri • ayrı görünüm • blogdan bağımsız</span>
+          </div>
+        </div>
+
+        <div class="panel big-panel reveal">
+          <div class="panel-head">
+            <span>case archive.exe</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body">
+            <div class="case-rules">
+              <span>⚕ gözlem</span>
+              <span>✦ öğrenilen ders</span>
+              <span>☁ hasta danışmanlığı</span>
+              <span>♡ etik not</span>
+            </div>
+            <div id="casePostGrid" class="post-grid case-grid"></div>
+            <p id="caseEmpty" class="empty-note" hidden>Henüz yayınlanmış vaka yazısı yok.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="panel keywords-panel reveal lefty" id="keywords">
+          <div class="panel-head">
+            <span>pharmacy keywords</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body">
+            <div class="keyword-cloud" id="keywordCloud"></div>
+          </div>
+        </div>
+
+        <div class="panel about-panel reveal" id="about">
+          <div class="panel-head">
+            <span>about me</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body about-body">
+            <div class="about-photo-wrap">
+              <img id="aboutPhoto" alt="Seher profil" />
+              <span class="about-sticker">pharm cutie</span>
+            </div>
+            <div class="about-copy">
+              <h3 id="aboutName"></h3>
+              <p class="about-role" id="aboutRole"></p>
+              <p class="about-bio" id="aboutBio"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel contact-panel reveal righty" id="contact">
+          <div class="panel-head">
+            <span>contact box</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body contact-body">
+            <p>Mail, Instagram veya portföy bağlantılarını burada gösterebilirsin.</p>
+            <div class="contact-list">
+              <div><span>mail</span><strong id="contactMail"></strong></div>
+              <div><span>instagram</span><strong id="contactInstagram"></strong></div>
+              <div><span>note</span><strong>GitHub Pages üzerinde çalışır</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-bar">
+      <div>© <span id="footerName">Seher</span> • seherverse</div>
+      <div>designed with glossy Y2K pharmacy vibes ✦</div>
+    </footer>
+  </div>
+
+  <dialog id="postDialog" class="dialog-card post-dialog">
+    <div class="dialog-head">
+      <div>
+        <small id="dialogSeriesLabel">blog entry</small>
+        <h4 id="dialogTitle"></h4>
+      </div>
+      <button class="close-dialog" data-close="postDialog">×</button>
+    </div>
+    <div class="dialog-content" id="dialogContent"></div>
+  </dialog>
+
+  <dialog id="adminDialog" class="dialog-card admin-dialog">
+    <div class="dialog-head">
+      <div>
+        <small>editor panel</small>
+        <h4>post yönetimi</h4>
+      </div>
+      <button class="close-dialog" data-close="adminDialog">×</button>
+    </div>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <button class="admin-tab active" data-tab="dashboard">dashboard</button>
+        <button class="admin-tab" data-tab="new">yeni yazı</button>
+        <button class="admin-tab" data-tab="profile">profil</button>
+        <button class="admin-tab" data-tab="settings">ayarlar</button>
+        <button id="resetDemoBtn" class="ghost-danger">sıfırla</button>
+      </aside>
+
+      <section class="admin-content">
+        <div class="admin-pane" id="pane-dashboard">
+          <div class="admin-stats">
+            <div class="stat-box"><span>genel blog</span><strong id="statBlogCount">0</strong></div>
+            <div class="stat-box"><span>vaka serisi</span><strong id="statCaseCount">0</strong></div>
+            <div class="stat-box"><span>taslak</span><strong id="statDraftCount">0</strong></div>
+          </div>
+          <div class="settings-box" style="margin-bottom:16px"><strong>Yayınlama ve yedekleme</strong><p>Yazı veya profil değişikliklerini kaydet; ardından yayın dosyasını indir ve GitHub reposundaki content.js ile değiştir. Taslaklar dışarı aktarılmaz. Yedek dosyası ise taslaklar dahil tüm içeriği içerir ve özel kalmalıdır.</p><div class="editor-actions"><button class="primary-btn" id="exportPublish">content.js indir</button><button class="secondary-btn" id="exportBackup">Yedek indir</button><label class="upload-btn">Yedek / content.js aç<input type="file" id="importBackup" accept=".json,.js" hidden></label></div></div><div class="admin-section-header">
+            <h5>Yazılar</h5>
+            <button class="mini-btn" id="newPostShortcut">+ yeni yazı</button>
+          </div>
+          <div class="admin-list" id="adminPostList"></div>
+        </div>
+
+        <div class="admin-pane" id="pane-new" hidden>
+          <form id="postForm" class="editor-form"><p class="settings-box">Vaka notlarında hasta kimliğini açığa çıkarabilecek hiçbir bilgi veya görsel kullanma. Örnek yazıları kendi içeriklerinle değiştir.</p>
+            <div class="form-grid two-col">
+              <label>
+                Seri
+                <select id="postSeries">
+                  <option value="blog">Genel Blog</option>
+                  <option value="case">Vaka Serisi</option>
+                </select>
+              </label>
+              <label>
+                Durum
+                <select id="postStatus">
+                  <option value="published">Yayınlanacak</option>
+                  <option value="draft">Taslak</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Başlık
+              <input type="text" id="postTitleInput" required maxlength="120" />
+            </label>
+            <div class="form-grid two-col">
+              <label>
+                Kategori
+                <select id="postCategory"></select>
+              </label>
+              <label>
+                Kısa açıklama
+                <input type="text" id="postExcerpt" maxlength="180" required />
+              </label>
+            </div>
+            <label>
+              Yazı içeriği
+              <textarea id="postBodyInput" rows="10" required></textarea>
+            </label>
+            <div class="upload-section">
+              <div>
+                <strong>Kapak görseli</strong>
+                <div class="cover-preview-box"><img id="coverPreview" alt="Kapak önizleme" /></div>
+                <label class="upload-btn">kapak yükle<input type="file" id="coverUpload" accept="image/*" hidden /></label>
+              </div>
+              <div>
+                <strong>Yazı içi görseller</strong>
+                <div class="gallery-preview" id="galleryPreview"></div>
+                <label class="upload-btn">görsel ekle<input type="file" id="galleryUpload" accept="image/*" multiple hidden /></label>
+              </div>
+            </div>
+            <input type="hidden" id="editingId" />
+            <div class="editor-actions">
+              <button type="submit" class="primary-btn">kaydet</button>
+              <button type="button" class="secondary-btn" id="cancelEditBtn">iptal</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-pane" id="pane-profile" hidden>
+          <form id="profileForm" class="editor-form">
+            <label>
+              İsim
+              <input type="text" id="profileNameInput" required />
+            </label>
+            <label>
+              Rol
+              <input type="text" id="profileRoleInput" required />
+            </label>
+            <label>
+              Hero giriş metni
+              <textarea id="profileIntroInput" rows="4" required></textarea>
+            </label>
+            <label>
+              Hakkımda
+              <textarea id="profileBioInput" rows="8" required></textarea>
+            </label>
+            <div class="form-grid two-col">
+              <label>
+                E-posta
+                <input type="email" id="contactMailInput" />
+              </label>
+              <label>
+                Instagram
+                <input type="text" id="contactInstagramInput" />
+              </label>
+            </div>
+            <div class="upload-section single-upload">
+              <div>
+                <strong>Profil fotoğrafı</strong>
+                <div class="profile-preview-box"><img id="profilePreview" alt="Profil önizleme" /></div>
+                <label class="upload-btn">profil yükle<input type="file" id="profileUpload" accept="image/*" hidden /></label>
+              </div>
+            </div>
+            <div class="editor-actions">
+              <button type="submit" class="primary-btn">profili kaydet</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-pane" id="pane-settings" hidden>
+          <div class="settings-box">
+            <h5>GitHub Pages notu</h5>
+            <p>Bu editör özeldir ve GitHub’a yüklenmemelidir. Değişiklikler tarayıcıda tutulur; yayınlamak için dashboard üzerinden content.js indirip GitHub reposundaki dosyayı değiştir.</p>
+            <p>Hasta adı, reçete görüntüsü veya kimliği belirlenebilir sağlık bilgisi ekleme. Yedekleri özel tut.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script>const STORAGE_KEY = 'seherverse-private-editor-v3';
+const CATEGORIES = ['Staj', 'Farmakoloji', 'Dermokozmetik', 'İlaç Bilgisi', 'Hasta Danışmanlığı', 'Günlük'];
+const DEFAULT_PROFILE_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd8eb"/>
+      <stop offset="55%" stop-color="#eadcff"/>
+      <stop offset="100%" stop-color="#d7e7ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="900" rx="48" fill="url(#g)"/>
+  <circle cx="400" cy="310" r="138" fill="#fff" opacity=".9"/>
+  <rect x="205" y="490" width="390" height="230" rx="115" fill="#fff" opacity=".9"/>
+  <circle cx="330" cy="280" r="18" fill="#b495dd"/><circle cx="470" cy="280" r="18" fill="#b495dd"/>
+  <path d="M352 355c28 26 68 26 96 0" fill="none" stroke="#b495dd" stroke-width="16" stroke-linecap="round"/>
+  <text x="400" y="120" text-anchor="middle" font-family="Verdana" font-size="42" fill="#ffffff">Seherverse</text>
+  <text x="400" y="820" text-anchor="middle" font-family="Verdana" font-size="34" fill="#8d73be">pharmacist diary</text>
+</svg>
+`)}`;
+
+const DEFAULT_COVER_SVGS = {
+  blog: `data:image/svg+xml;utf8,${encodeURIComponent(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650">
+    <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffdcec"/><stop offset="100%" stop-color="#dde7ff"/></linearGradient></defs>
+    <rect width="800" height="650" rx="38" fill="url(#a)"/>
+    <rect x="90" y="90" width="620" height="470" rx="32" fill="#fff" opacity=".92"/>
+    <rect x="140" y="150" width="250" height="220" rx="24" fill="#f7e6ff"/>
+    <rect x="425" y="170" width="170" height="34" rx="17" fill="#ffd5eb"/>
+    <rect x="425" y="230" width="220" height="22" rx="11" fill="#e7ddff"/>
+    <rect x="425" y="270" width="190" height="22" rx="11" fill="#e7ddff"/>
+    <rect x="425" y="310" width="140" height="22" rx="11" fill="#e7ddff"/>
+    <circle cx="270" cy="470" r="54" fill="#fff0aa"/><path d="M255 470h30M270 455v30" stroke="#ba8fe6" stroke-width="10" stroke-linecap="round"/>
+    <path d="M225 260c0-48 40-88 88-88s88 40 88 88" fill="none" stroke="#bf99ff" stroke-width="16" opacity=".85"/>
+    <text x="400" y="605" text-anchor="middle" font-family="Verdana" font-size="36" fill="#9978c9">general blog</text>
+  </svg>
+  `)}`,
+  case: `data:image/svg+xml;utf8,${encodeURIComponent(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650">
+    <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e5efff"/><stop offset="100%" stop-color="#ffe1ef"/></linearGradient></defs>
+    <rect width="800" height="650" rx="38" fill="url(#a)"/>
+    <rect x="95" y="95" width="610" height="460" rx="34" fill="#fff" opacity=".94"/>
+    <rect x="140" y="155" width="220" height="300" rx="24" fill="#eef4ff"/>
+    <rect x="185" y="215" width="130" height="180" rx="16" fill="#fff"/>
+    <path d="M250 235v140" stroke="#b5c9ff" stroke-width="12" stroke-linecap="round"/>
+    <path d="M215 305h70" stroke="#ff9fc5" stroke-width="12" stroke-linecap="round"/>
+    <rect x="405" y="175" width="220" height="26" rx="13" fill="#ffd3e7"/>
+    <rect x="405" y="225" width="180" height="20" rx="10" fill="#e5ddff"/>
+    <rect x="405" y="263" width="205" height="20" rx="10" fill="#e5ddff"/>
+    <rect x="405" y="301" width="145" height="20" rx="10" fill="#e5ddff"/>
+    <rect x="405" y="368" width="190" height="100" rx="20" fill="#f9f6ff" stroke="#d8ccef"/>
+    <text x="500" y="426" text-anchor="middle" font-family="Verdana" font-size="32" fill="#9c7dd0">case note</text>
+    <text x="400" y="606" text-anchor="middle" font-family="Verdana" font-size="36" fill="#9978c9">pharmacy cases</text>
+  </svg>
+  `)}`
+};
+
+const defaultState = {
+  profile: {
+    name: 'Seher',
+    role: 'Eczacı • eczane günlüğü',
+    intro: 'Eczacılıkla ilgili öğrendiklerimi, staj notlarımı, ilaç ve danışmanlık üzerine aklımda kalan faydalı bilgileri; sevimli, parlak ve internet-girl bir köşede biriktiriyorum.',
+    bio: `Merhaba, ben Seher. Bu site benim dijital eczane günlüğüm gibi.
+
+Burada hem günlük blog yazıları paylaşıyorum hem de eczanede öğrendiğim vakaları ayrı bir seri altında topluyorum. İlaç bilgisi, hasta danışmanlığı, staj deneyimleri ve aklımda yer eden küçük ama önemli detayları kaydetmeyi seviyorum.`,
+    photo: DEFAULT_PROFILE_SVG,
+    contactMail: '',
+    contactInstagram: ''
+  },
+  posts: [
+    {
+      id: 'example-1',
+      series: 'blog',
+      status: 'published',
+      category: 'Staj',
+      title: 'Örnek: İlk Staj Günümden Kalan Notlar',
+      excerpt: 'Eczanede ilk günümde en çok dikkatimi çeken iletişim, düzen ve sabır oldu.',
+      body: `İlk staj günümde fark ettiğim ilk şey, eczanenin yalnızca ilaç verilen bir yer olmadığıydı. Aynı zamanda hastaların soru sorduğu, rahatlamak istediği ve güven aradığı bir alan.
+
+Gözlem yaparken reçete akışını, stok kontrolünü ve danışmanlık sırasında kullanılan dili özellikle not ettim. Hastaya kısa ama anlaşılır bilgi vermek sandığımdan daha önemliydi.
+
+Bu seri dışında kalan genel blog yazılarımda bazen böyle günlük notları, bazen de küçük gözlemlerimi topluyorum.`,
+      cover: DEFAULT_COVER_SVGS.blog,
+      gallery: [],
+      createdAt: new Date('2026-11-26T10:20:00').toISOString()
+    },
+    {
+      id: 'example-2',
+      series: 'blog',
+      status: 'published',
+      category: 'Dermokozmetik',
+      title: 'Örnek: Dermokozmetik Rafında En Çok Sorulanlar',
+      excerpt: 'Nemlendirici, güneş koruyucu ve içerik okuma alışkanlığı üzerine kısa bir derleme.',
+      body: `Dermokozmetik bölümünde insanların çoğu ürün isimlerinden önce sorunlarını anlatıyor. Kızarıklık, hassasiyet, akne eğilimi veya kuruluk gibi başlıklar sık tekrar ediyor.
+
+Bu bana, ürün adından daha çok doğru ihtiyaç analizinin önemli olduğunu yeniden hatırlattı. İçerik okumak, kullanım şekli söylemek ve beklentiyi doğru kurmak çok değerliydi.`,
+      cover: DEFAULT_COVER_SVGS.blog,
+      gallery: [],
+      createdAt: new Date('2026-11-22T15:10:00').toISOString()
+    },
+    {
+      id: 'example-3',
+      series: 'case',
+      status: 'published',
+      category: 'Hasta Danışmanlığı',
+      title: 'Örnek: Basit Görünen Bir Ağrı Kesici Sorusu',
+      excerpt: 'Bir ilacın "basit" görünmesinin, danışmanlık ihtiyacını ortadan kaldırmadığını gösteren küçük bir vaka.',
+      body: `Bir hasta yalnızca sıradan bir ağrı kesici istediğini söyledi. Ancak sohbet ilerledikçe düzenli kullandığı başka ilaçlar olduğunu öğrendik.
+
+Bu küçük konuşma bile etkileşim riskini sormadan geçmemek gerektiğini bana hatırlattı. Vaka yazılarında kişisel veri içermeden, bana ne öğrettiğini not etmek istiyorum.
+
+Bu olayın bana bıraktığı ders: kısa soru sormak bazen en önemli güvenlik adımı olabilir.`,
+      cover: DEFAULT_COVER_SVGS.case,
+      gallery: [],
+      createdAt: new Date('2026-11-29T09:00:00').toISOString()
+    },
+    {
+      id: 'example-4',
+      series: 'case',
+      status: 'draft',
+      category: 'İlaç Bilgisi',
+      title: 'Taslak Vaka Notu',
+      excerpt: 'Yayınlanmamış örnek taslak.',
+      body: 'Bu yazı taslak durumunda olduğu için ziyaretçiler tarafından görünmez.',
+      cover: DEFAULT_COVER_SVGS.case,
+      gallery: [],
+      createdAt: new Date().toISOString()
+    }
+  ]
+};
+
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+let state = loadState();
+let activeBlogFilter = 'Tümü';
+let editingPost = null;
+let coverImageData = '';
+let galleryImages = [];
+let profileImageData = state.profile.photo || DEFAULT_PROFILE_SVG;
+let toastTimer;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(defaultState);
+    const parsed = JSON.parse(raw);
+    return mergeState(parsed);
+  } catch {
+    return structuredClone(defaultState);
+  }
+}
+function mergeState(parsed) {
+  const fallback = structuredClone(defaultState);
+  const profile = { ...fallback.profile, ...(parsed.profile || {}) };
+  const posts = Array.isArray(parsed.posts) ? parsed.posts.map(p => ({
+    id: p.id || (globalThis.crypto?.randomUUID?.() || `post-${Date.now()}-${Math.random().toString(36).slice(2)}`),
+    series: p.series === 'case' ? 'case' : 'blog',
+    status: p.status === 'draft' ? 'draft' : 'published',
+    category: p.category || 'Staj',
+    title: p.title || 'Başlıksız',
+    excerpt: p.excerpt || '',
+    body: p.body || '',
+    cover: p.cover || DEFAULT_COVER_SVGS[p.series === 'case' ? 'case' : 'blog'],
+    gallery: Array.isArray(p.gallery) ? p.gallery : [],
+    createdAt: p.createdAt || new Date().toISOString()
+  })) : fallback.posts;
+  return { profile, posts };
+}
+function persist() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { setTimeout(()=>toast('Tarayıcı depolaması dolu veya kapalı. Değişiklikler bellekte; hemen yedek indir.'),100); }
+}
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+function formatDate(iso) {
+  return new Intl.DateTimeFormat('tr-TR', { day:'numeric', month:'short', year:'numeric' }).format(new Date(iso));
+}
+function readingMinutes(text) {
+  const words = (text || '').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 190));
+}
+function seriesLabel(series) {
+  return series === 'case' ? 'vaka serisi' : 'genel blog';
+}
+
+function setImg(id, src) {
+  $(id).src = src || DEFAULT_PROFILE_SVG;
+}
+
+function render() {
+  renderProfile();
+  renderHeroKeywords();
+  renderKeywordCloud();
+  renderBlogFilters();
+  renderPosts();
+  renderAdminList();
+}
+function renderProfile() {
+  const p = state.profile;
+  $('#heroIntro').textContent = p.intro;
+  $('#aboutName').textContent = p.name;
+  $('#aboutRole').textContent = p.role;
+  $('#aboutBio').textContent = p.bio;
+  $('#profileRoleSmall').textContent = p.role;
+  $('#contactMail').textContent = p.contactMail || 'belirtilmedi';
+  $('#contactInstagram').textContent = p.contactInstagram || 'belirtilmedi';
+  $('#footerName').textContent = p.name;
+  setImg('#profilePhotoHero', p.photo || DEFAULT_PROFILE_SVG);
+  setImg('#aboutPhoto', p.photo || DEFAULT_PROFILE_SVG);
+  setImg('#profilePreview', p.photo || DEFAULT_PROFILE_SVG);
+  $('#profileNameInput').value = p.name;
+  $('#profileRoleInput').value = p.role;
+  $('#profileIntroInput').value = p.intro;
+  $('#profileBioInput').value = p.bio;
+  $('#contactMailInput').value = p.contactMail || '';
+  $('#contactInstagramInput').value = p.contactInstagram || '';
+}
+function renderHeroKeywords() {
+  const items = ['OTC notları', 'staj günü', 'ilaç etkileşimleri', 'dermokozmetik', 'hasta danışmanlığı', 'rx diary'];
+  $('#heroPills').innerHTML = items.map(x => `<span>${x}</span>`).join('');
+}
+function renderKeywordCloud() {
+  const keywords = ['farmakoloji', 'reçete', 'yan etki', 'kontrendikasyon', 'dermokozmetik', 'staj notu', 'eczane düzeni', 'etik', 'hasta iletişimi', 'güneş koruyucu', 'ilaç etkileşimi', 'danışmanlık', 'OTC', 'soğuk zincir', 'semptom dinleme'];
+  $('#keywordCloud').innerHTML = keywords.map(k => `<span>${k}</span>`).join('');
+}
+function renderBlogFilters() {
+  const filters = ['Tümü', ...CATEGORIES];
+  $('#blogFilters').innerHTML = filters.map(item => `<button class="${item === activeBlogFilter ? 'active' : ''}" data-filter="${item}">${item}</button>`).join('');
+  $$('#blogFilters button').forEach(btn => btn.addEventListener('click', () => {
+    activeBlogFilter = btn.dataset.filter;
+    renderBlogFilters();
+    renderPosts();
+  }));
+}
+function getPublishedPosts(series) {
+  return state.posts
+    .filter(p => p.status === 'published' && p.series === series)
+    .sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+}
+function renderPosts() {
+  let blogPosts = getPublishedPosts('blog');
+  if (activeBlogFilter !== 'Tümü') blogPosts = blogPosts.filter(p => p.category === activeBlogFilter);
+  const casePosts = getPublishedPosts('case');
+
+  renderPostGrid('#blogPostGrid', blogPosts, 'blog');
+  renderPostGrid('#casePostGrid', casePosts, 'case');
+  $('#blogEmpty').hidden = blogPosts.length > 0;
+  $('#caseEmpty').hidden = casePosts.length > 0;
+}
+function renderPostGrid(target, posts, series) {
+  const root = $(target);
+  root.innerHTML = posts.map(post => `
+    <article class="post-card">
+      <div class="post-cover">
+        <img src="${escapeHtml(post.cover || DEFAULT_COVER_SVGS[series])}" alt="${escapeHtml(post.title)} kapağı" />
+        <span class="series-badge">${seriesLabel(post.series)}</span>
+        <span class="category-badge">${escapeHtml(post.category)}</span>
+      </div>
+      <div class="post-content">
+        <div class="post-meta">${formatDate(post.createdAt)} • ${readingMinutes(post.body)} dk</div>
+        <h4>${escapeHtml(post.title)}</h4>
+        <p>${escapeHtml(post.excerpt)}</p>
+        <div class="post-actions">
+          <button class="read-btn" data-open-post="${escapeHtml(post.id)}">yazıyı oku →</button>
+          <span class="ghost-link">${post.gallery.length} görsel</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+function renderAdminList() {
+  const posts = [...state.posts].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+  $('#statBlogCount').textContent = posts.filter(p => p.series === 'blog').length;
+  $('#statCaseCount').textContent = posts.filter(p => p.series === 'case').length;
+  $('#statDraftCount').textContent = posts.filter(p => p.status === 'draft').length;
+  $('#adminPostList').innerHTML = posts.map(post => `
+    <div class="admin-item">
+      <img src="${escapeHtml(post.cover || DEFAULT_COVER_SVGS[post.series])}" alt="Kapak" />
+      <div>
+        <strong>${escapeHtml(post.title)}</strong>
+        <small>${seriesLabel(post.series)} • ${escapeHtml(post.category)} • ${post.status === 'draft' ? 'taslak' : 'yayında'} • ${formatDate(post.createdAt)}</small>
+      </div>
+      <div class="admin-actions">
+        <button data-edit-post="${escapeHtml(post.id)}">düzenle</button>
+        <button class="delete" data-delete-post="${escapeHtml(post.id)}">sil</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function escapeHtml(text) {
+  return String(text)
+    .replaceAll('&','&amp;')
+    .replaceAll('<','&lt;')
+    .replaceAll('>','&gt;')
+    .replaceAll('"','&quot;')
+    .replaceAll("'",'&#039;');
+}
+
+function openPost(id) {
+  const post = state.posts.find(p => p.id === id && p.status === 'published');
+  if (!post) return;
+  $('#dialogSeriesLabel').textContent = seriesLabel(post.series);
+  $('#dialogTitle').textContent = post.title;
+  $('#dialogContent').innerHTML = `
+    <img src="${escapeHtml(post.cover || DEFAULT_COVER_SVGS[post.series])}" alt="${escapeHtml(post.title)}" />
+    <div class="dialog-meta">
+      <span>${seriesLabel(post.series)}</span>
+      <span>${escapeHtml(post.category)}</span>
+      <span>${formatDate(post.createdAt)}</span>
+      <span>${readingMinutes(post.body)} dk okuma</span>
+    </div>
+    <p class="dialog-text">${escapeHtml(post.body)}</p>
+    ${post.gallery.length ? `<div class="dialog-gallery">${post.gallery.map(src => `<img src="${escapeHtml(src)}" alt="Yazı görseli" />`).join('')}</div>` : ''}
+  `;
+  $('#postDialog').showModal();
+}
+function closeDialog(id) {
+  $(`#${id}`).close();
+}
+
+function switchAdminTab(tab) {
+  $$('.admin-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+  $$('.admin-pane').forEach(pane => pane.hidden = pane.id !== `pane-${tab}`);
+}
+function resetPostForm() {
+  editingPost = null;
+  coverImageData = DEFAULT_COVER_SVGS.blog;
+  galleryImages = [];
+  $('#editingId').value = '';
+  $('#postSeries').value = 'blog';
+  $('#postStatus').value = 'published';
+  $('#postTitleInput').value = '';
+  $('#postCategory').innerHTML = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+  $('#postCategory').value = CATEGORIES[0];
+  $('#postExcerpt').value = '';
+  $('#postBodyInput').value = '';
+  $('#coverPreview').src = coverImageData;
+  renderGalleryPreview();
+}
+function editPost(id) {
+  const post = state.posts.find(p => p.id === id);
+  if (!post) return;
+  editingPost = post;
+  coverImageData = post.cover || DEFAULT_COVER_SVGS[post.series];
+  galleryImages = [...post.gallery];
+  $('#editingId').value = post.id;
+  $('#postSeries').value = post.series;
+  $('#postStatus').value = post.status;
+  $('#postTitleInput').value = post.title;
+  $('#postCategory').innerHTML = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+  $('#postCategory').value = post.category;
+  $('#postExcerpt').value = post.excerpt;
+  $('#postBodyInput').value = post.body;
+  $('#coverPreview').src = coverImageData;
+  renderGalleryPreview();
+  switchAdminTab('new');
+}
+function deletePost(id) {
+  const post = state.posts.find(p => p.id === id);
+  if (!post) return;
+  if (!confirm(`“${post.title}” silinsin mi?`)) return;
+  state.posts = state.posts.filter(p => p.id !== id);
+  persist();
+  render();
+  toast('Yazı silindi.');
+}
+function renderGalleryPreview() {
+  $('#galleryPreview').innerHTML = galleryImages.map((src, i) => `
+    <div class="gallery-thumb">
+      <img src="${escapeHtml(src)}" alt="galeri" />
+      <button type="button" data-remove-gallery="${i}">×</button>
+    </div>
+  `).join('');
+  $$('[data-remove-gallery]').forEach(btn => btn.addEventListener('click', () => {
+    galleryImages.splice(Number(btn.dataset.removeGallery), 1);
+    renderGalleryPreview();
+  }));
+}
+
+async function readFileAsDataURL(file) {
+  if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type) || file.size>20*1024*1024) throw Error('JPEG, PNG, WebP veya GIF seç (en çok 20 MB).');
+  const bitmap=await createImageBitmap(file);
+  const scale=Math.min(1,1200/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();return canvas.toDataURL('image/webp',.78);
+}
+
+function installEvents() {
+  $('#menuToggle').addEventListener('click', () => $('#navLinks').classList.toggle('open'));
+  $$('[data-target]').forEach(btn => btn.addEventListener('click', () => {
+    const target = btn.dataset.target;
+    const element = $(target);
+    if (element) element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('#navLinks').classList.remove('open');
+  }));
+  document.addEventListener('click', e => {
+    const openId = e.target.closest('[data-open-post]')?.dataset.openPost;
+    const editId = e.target.closest('[data-edit-post]')?.dataset.editPost;
+    const delId = e.target.closest('[data-delete-post]')?.dataset.deletePost;
+    if (openId) openPost(openId);
+    if (editId) editPost(editId);
+    if (delId) deletePost(delId);
+  });
+  $$('.close-dialog').forEach(btn => btn.addEventListener('click', () => closeDialog(btn.dataset.close)));
+  $('#openAdminBtn').addEventListener('click', () => {
+    $('#adminDialog').showModal();
+    switchAdminTab('dashboard');
+    resetPostForm();
+  });
+  $('#newPostShortcut').addEventListener('click', () => { resetPostForm(); switchAdminTab('new'); });
+  $('#cancelEditBtn').addEventListener('click', () => { resetPostForm(); switchAdminTab('dashboard'); });
+  $$('.admin-tab').forEach(btn => btn.addEventListener('click', () => {
+    if (btn.dataset.tab === 'new' && !editingPost) resetPostForm();
+    switchAdminTab(btn.dataset.tab);
+  }));
+
+  $('#postSeries').addEventListener('change', () => {
+    if (!coverImageData || Object.values(DEFAULT_COVER_SVGS).includes(coverImageData)) {
+      coverImageData = DEFAULT_COVER_SVGS[$('#postSeries').value];
+      $('#coverPreview').src = coverImageData;
+    }
+  });
+
+  $('#coverUpload').addEventListener('change', async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try { coverImageData = await readFileAsDataURL(file); } catch(e) { toast(e.message); return; }
+    $('#coverPreview').src = coverImageData;
+    e.target.value = '';
+  });
+  $('#galleryUpload').addEventListener('change', async e => {
+    const files = [...(e.target.files || [])].slice(0, Math.max(0,8-galleryImages.length));
+    for (const file of files) {
+      try { galleryImages.push(await readFileAsDataURL(file)); } catch(e) { toast(e.message); }
+    }
+    renderGalleryPreview();
+    e.target.value = '';
+  });
+  $('#profileUpload').addEventListener('change', async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try { profileImageData = await readFileAsDataURL(file); } catch(e) { toast(e.message); return; }
+    $('#profilePreview').src = profileImageData;
+    e.target.value = '';
+  });
+
+  $('#postForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const data = {
+      id: $('#editingId').value || (globalThis.crypto?.randomUUID?.() || `post-${Date.now()}-${Math.random().toString(36).slice(2)}`),
+      series: $('#postSeries').value,
+      status: $('#postStatus').value,
+      title: $('#postTitleInput').value.trim(),
+      category: $('#postCategory').value,
+      excerpt: $('#postExcerpt').value.trim(),
+      body: $('#postBodyInput').value.trim(),
+      cover: coverImageData || DEFAULT_COVER_SVGS[$('#postSeries').value],
+      gallery: galleryImages,
+      createdAt: editingPost?.createdAt || new Date().toISOString()
+    };
+    if (editingPost) {
+      state.posts = state.posts.map(p => p.id === editingPost.id ? data : p);
+      toast('Yazı güncellendi.');
+    } else {
+      state.posts.unshift(data);
+      toast('Yeni yazı kaydedildi.');
+    }
+    editingPost = null;
+    persist();
+    render();
+    resetPostForm();
+    switchAdminTab('dashboard');
+  });
+
+  $('#profileForm').addEventListener('submit', e => {
+    e.preventDefault();
+    state.profile = {
+      name: $('#profileNameInput').value.trim(),
+      role: $('#profileRoleInput').value.trim(),
+      intro: $('#profileIntroInput').value.trim(),
+      bio: $('#profileBioInput').value.trim(),
+      photo: profileImageData || DEFAULT_PROFILE_SVG,
+      contactMail: $('#contactMailInput').value.trim(),
+      contactInstagram: $('#contactInstagramInput').value.trim()
+    };
+    persist();
+    render();
+    toast('Profil güncellendi.');
+  });
+
+  $('#resetDemoBtn').addEventListener('click', () => {
+    if (!confirm('Tüm içerik sıfırlansın mı?')) return;
+    try { localStorage.removeItem(STORAGE_KEY); } catch {}
+    state = structuredClone(defaultState);
+    profileImageData = state.profile.photo;
+    resetPostForm();
+    persist();
+    render();
+    toast('İçerik varsayılan hale döndü.');
+  });
+
+  function download(name,contents,type){ const url=URL.createObjectURL(new Blob([contents],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000); }
+  $('#exportPublish').onclick=()=>{const snapshot={profile:state.profile,posts:state.posts.filter(p=>p.status==='published')};download('content.js','window.SEHER_CONTENT = '+JSON.stringify(snapshot,null,2)+';\n','text/javascript');toast('Yayın dosyası indirildi. GitHub’a yükle.');};
+  $('#exportBackup').onclick=()=>download('seher-private-backup.json',JSON.stringify(state,null,2),'application/json');
+  $('#importBackup').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;let raw=(await file.text()).trim();if(raw.startsWith('window.SEHER_CONTENT = '))raw=raw.slice('window.SEHER_CONTENT = '.length).replace(/;$/, '');const data=JSON.parse(raw);if(!data.profile||typeof data.profile!=='object'||!Array.isArray(data.posts))throw Error('Geçersiz içerik dosyası.');if(!confirm('Editördeki içerik bu dosya ile değiştirilsin mi?'))return;state=mergeState(data);profileImageData=state.profile.photo;persist();render();resetPostForm();toast('İçerik açıldı.');}catch(e){toast('Dosya açılamadı: '+e.message);}finally{e.target.value='';}};
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  $$('.reveal').forEach(el => observer.observe(el));
+}
+
+resetPostForm();
+installEvents();
+render();
+
+$("#openAdminBtn").click();
+</script>
+</body>
+</html>

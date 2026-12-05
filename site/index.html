@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Seher için Y2K estetiğinde, eczacılık odaklı kişisel blog sitesi." />
+  <title>Seherverse ✦ Pharmacist Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sparkles sparkles-a"></div>
+  <div class="sparkles sparkles-b"></div>
+  <div class="page-shell">
+    <header class="top-strip">
+      <span>✦ Seherverse'e hoş geldin</span>
+      <span>✦ Pharmacy diary</span>
+      <span>✦ pastel Y2K aesthetics</span>
+      <span>✦ eczacılık günlüğü</span>
+    </header>
+
+    <nav class="main-nav window-bar">
+      <div class="logo-wrap">
+        <div class="logo-badge">S</div>
+        <div>
+          <h1>seherverse</h1>
+          <p>pharmacist diary • cute digital corner</p>
+        </div>
+      </div>
+
+      <button id="menuToggle" class="menu-toggle" aria-label="Menüyü aç">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">home</a>
+        <a href="#blog">blog</a>
+        <a href="#cases">vakalar</a>
+        <a href="#about">about</a>
+        <a href="#contact">contact</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero-grid" id="home">
+        <aside class="panel quick-links reveal lefty">
+          <div class="panel-head">
+            <span>quick links</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body quick-list">
+            <button data-target="#blog">♡ latest posts</button>
+            <button data-target="#cases">✦ case series</button>
+            <button data-target="#about">☁ about seher</button>
+            <button data-target="#keywords">✿ pharmacy keywords</button>
+            <button data-target="#contact">✉ contact</button>
+          </div>
+        </aside>
+
+        <section class="panel hero-panel reveal" aria-labelledby="heroTitle">
+          <div class="panel-head hero-head">
+            <span>new message!</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body hero-body">
+            <div class="hero-copy">
+              <p class="micro-label">made 4 the pharmacy internet</p>
+              <h2 id="heroTitle">cute notes,<br/>drug facts,<br/>real pharmacy days.</h2>
+              <p class="hero-desc" id="heroIntro"></p>
+              <div class="hero-actions">
+                <button class="primary-btn" data-target="#blog">bloga git →</button>
+                <button class="secondary-btn" data-target="#cases">vaka serisi</button>
+              </div>
+              <div class="keyword-pills" id="heroPills"></div>
+            </div>
+            <div class="hero-card-stack">
+              <div class="portrait-card floating-card">
+                <div class="portrait-frame">
+                  <img id="profilePhotoHero" alt="Seher profil fotoğrafı" />
+                </div>
+                <div class="portrait-sticker star">★</div>
+                <div class="portrait-sticker heart">❤</div>
+                <div class="portrait-tag">rx girl diary</div>
+              </div>
+              <div class="mini-widget music-widget">
+                <div class="widget-title">now playing</div>
+                <strong>capsules & coffee</strong>
+                <small>pharmacy night shift mood</small>
+                <div class="music-bars"><span></span><span></span><span></span><span></span></div>
+              </div>
+              <div class="mini-widget memo-widget">
+                <div class="widget-title">don't forget</div>
+                <ul>
+                  <li>patient counseling</li>
+                  <li>interaction notes</li>
+                  <li>be kind ♡</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel note-box reveal righty">
+          <div class="panel-head">
+            <span>status</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body status-body">
+            <div class="status-row"><span>role</span><strong id="profileRoleSmall"></strong></div>
+            <div class="status-row"><span>series</span><strong>genel blog + vaka arşivi</strong></div>
+            <div class="status-row"><span>style</span><strong>pastel y2k / glossy</strong></div>
+            
+          </div>
+        </aside>
+      </section>
+
+      <section class="feature-strip reveal">
+        <div class="feature-chip">✦ eczacılık notları</div>
+        <div class="feature-chip">♡ kişisel günlük</div>
+        <div class="feature-chip">☁ yeni yazılar</div>
+        <div class="feature-chip">✿ dermokozmetik</div>
+        <div class="feature-chip">✚ vaka serisi</div>
+      </section>
+
+      <section class="content-grid" id="blog">
+        <div class="section-header window-bar reveal lefty">
+          <div>
+            <span class="section-mini">blog corner</span>
+            <h3>Genel Blog Yazıları</h3>
+          </div>
+          <div class="section-tools">
+            <div class="filter-row" id="blogFilters"></div>
+          </div>
+        </div>
+
+        <div class="panel big-panel reveal">
+          <div class="panel-head">
+            <span>new arrivals • blog posts</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body">
+            <div id="blogPostGrid" class="post-grid"></div>
+            <p id="blogEmpty" class="empty-note" hidden>Bu bölümde henüz yayınlanmış yazı yok.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-grid" id="cases">
+        <div class="section-header window-bar reveal righty">
+          <div>
+            <span class="section-mini">case files</span>
+            <h3>Eczanede Öğrendiğim Vakalar</h3>
+          </div>
+          <div class="section-tools case-subtitle">
+            <span>ayrı seri • ayrı görünüm • blogdan bağımsız</span>
+          </div>
+        </div>
+
+        <div class="panel big-panel reveal">
+          <div class="panel-head">
+            <span>case archive.exe</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body">
+            <div class="case-rules">
+              <span>⚕ gözlem</span>
+              <span>✦ öğrenilen ders</span>
+              <span>☁ hasta danışmanlığı</span>
+              <span>♡ etik not</span>
+            </div>
+            <div id="casePostGrid" class="post-grid case-grid"></div>
+            <p id="caseEmpty" class="empty-note" hidden>Henüz yayınlanmış vaka yazısı yok.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="panel keywords-panel reveal lefty" id="keywords">
+          <div class="panel-head">
+            <span>pharmacy keywords</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body">
+            <div class="keyword-cloud" id="keywordCloud"></div>
+          </div>
+        </div>
+
+        <div class="panel about-panel reveal" id="about">
+          <div class="panel-head">
+            <span>about me</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body about-body">
+            <div class="about-photo-wrap">
+              <img id="aboutPhoto" alt="Seher profil" />
+              <span class="about-sticker">pharm cutie</span>
+            </div>
+            <div class="about-copy">
+              <h3 id="aboutName"></h3>
+              <p class="about-role" id="aboutRole"></p>
+              <p class="about-bio" id="aboutBio"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel contact-panel reveal righty" id="contact">
+          <div class="panel-head">
+            <span>contact box</span>
+            <span class="panel-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body contact-body">
+            <p>İletişim bilgilerim.</p>
+            <div class="contact-list">
+              <div><span>mail</span><strong id="contactMail"></strong></div>
+              <div><span>instagram</span><strong id="contactInstagram"></strong></div>
+              
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-bar">
+      <div>© <span id="footerName">Seher</span> • seherverse</div>
+      <div>designed with glossy Y2K pharmacy vibes ✦</div>
+    </footer>
+  </div>
+
+  <dialog id="postDialog" class="dialog-card post-dialog">
+    <div class="dialog-head">
+      <div>
+        <small id="dialogSeriesLabel">blog entry</small>
+        <h4 id="dialogTitle"></h4>
+      </div>
+      <button class="close-dialog" data-close="postDialog">×</button>
+    </div>
+    <div class="dialog-content" id="dialogContent"></div>
+  </dialog>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
